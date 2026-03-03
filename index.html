@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For My Love 💖</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            overflow: hidden;
+        }
+
+        h1 {
+            color: white;
+            margin-top: 30px;
+            font-size: 28px;
+        }
+
+        img {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            margin-top: 20px;
+            border: 5px solid white;
+            box-shadow: 0 0 25px white;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            margin: 10px;
+            position: absolute;
+        }
+
+        #yesBtn {
+            background: #ff0055;
+            color: white;
+            left: 35%;
+            top: 75%;
+        }
+
+        #noBtn {
+            background: #333;
+            color: white;
+            left: 55%;
+            top: 75%;
+        }
+
+        /* Floating hearts */
+        .heart {
+            position: fixed;
+            bottom: -10px;
+            color: red;
+            font-size: 20px;
+            animation: floatUp 5s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-100vh); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>💍 Will You Be Mine Forever, <span id="girlName">My Love</span>? 💖</h1>
+
+    <!-- Change girl.jpg -->
+    <img src="girl.jpg">
+
+    <button id="yesBtn" class="btn" onclick="yesClick()">YES 💖</button>
+    <button id="noBtn" class="btn">NO 😜</button>
+
+    <!-- Background Music -->
+    <audio autoplay loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Change girl name here
+        document.getElementById("girlName").innerText = "janu";
+
+        const noBtn = document.getElementById("noBtn");
+
+        noBtn.addEventListener("mouseover", function() {
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+            noBtn.style.left = x + "px";
+            noBtn.style.top = y + "px";
+        });
+
+        function yesClick() {
+            window.location.href = "yes.html";
+        }
+
+        // Floating Hearts
+        setInterval(() => {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerHTML = "❤";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = Math.random() * 20 + 15 + "px";
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }, 300);
+    </script>
+
+</body>
+</html>
